@@ -11,6 +11,8 @@ on:
       - '**/*.md'
       - 'environment.yml'
       - '**/*.ipynb'
+      - '_archive/**'
+      - '*.toml'
 
 jobs:
   build:
@@ -23,7 +25,7 @@ jobs:
         id: deployment
         uses: actions/upload-pages-artifact@v3 # or specific "vX.X.X" version tag for this action
         with:
-          path: out/
+          path: serve/
 
   deploy:    
     runs-on: ubuntu-24.04-arm
