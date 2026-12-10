@@ -5,3 +5,10 @@ cache
 osm
 strava
 *.log
+TEMP.md
+cached_geofiles
+cached_geofiles/*
+_out
+_out/*
+out
+out/*
