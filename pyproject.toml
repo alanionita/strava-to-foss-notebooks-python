@@ -1,0 +1,26 @@
+[project]
+name = "strava-to-foss-notebooks-python"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "folium>=1.0.0",
+    "geopandas>=1.2.1",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "osmium>=4.3.2",
+    "osmnx>=2.2.0",
+    "pathlib>=1.0.1",
+    "polyline>=2.0.5",
+    "pyrosm>=0.29.1",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+strava-to-foss-notebooks-python = "strava_to_foss_notebooks_python:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
