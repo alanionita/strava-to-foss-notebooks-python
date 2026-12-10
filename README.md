@@ -1,7 +1,7 @@
 # Strava to FOSS (notebooks)
 
 [![AGPL License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://opensource.org/licenses/AGPL-3.0)
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)](https://python.org)
+[![Python Version](https://img.shields.io/badge/python-3.14%2B-blue)](https://python.org)
 [![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 A short and snappy collection of Jupyter Notebooks to turn Strava activity data in geo-spatial data you can interrogate, and blend it with OpenStreetMap data for recommendations and plotting.
@@ -28,65 +28,80 @@ Replicating this Strava screen:
 - Stopping / Walking view
 - Forecasting for the route eg. based on last 10 runs expect performance increase / decrease
 
+## Background 
+
+This repo was originally created in 2025 and since then I have move on from Strava data. Strava in June 2026 decided to auth-gate their API due to scrappers [TechCrunch article, 2026. Strava declares war on scrapers - https://techcrunch.com/2026/06/01/strava-declares-war-on-scrapers-ahead-of-ipo/](https://techcrunch.com/2026/06/01/strava-declares-war-on-scrapers-ahead-of-ipo/).
+
+I didn't wait for that change to release because I already didn't agree with Strava's changing terms that allowed for building AI models on the activity data [press.strava post, 2024, Updates to Strava API agreement - https://press.strava.com/articles/updates-to-stravas-api-agreement](https://press.strava.com/articles/updates-to-stravas-api-agreement).
+
+In 2026 this repo is better structured and will move away from explaining how to get Strava data directly via API, and instead focus on processing exported data.
+
+The repo will gradually add support for [OpenTracks, FOSS activity tracking - https://fxedel.gitlab.io/fdroid-website/en/packages/de.dennisguse.opentracks/](https://fxedel.gitlab.io/fdroid-website/en/packages/de.dennisguse.opentracks/) activity processing. 
+
+The goal continues to be self-hosting and self-interogation of sport activity data. Own your data!
+
+Older Jupyter notebooks have moved to archive. New format uses `uv` for environment management vs `miniconda`
+
 ## 📦 Installation
 
 ### Prerequisites
-- Python 3.9+
-- Conda (miniconda)
+- Python 3.14+
+- uv
 
 ### ⚙️ Configuration
 
 > NB. Assuming you cloned the repo already, right?
 
-#### 1. Create .env file 
+Sync uv package with repo `pyproject.toml`
 
 ```
-STRAVA_C_ID=
-STRAVA_C_SECRET=
-STRAVA_REDIRECT=http://localhost:8080
-STRAVA_C_AUTH_CODE=
-STRAVA_C_ACCESS_CODE=
-
+uv sync
 ```
 
-Open the `./strava_data.ipynb` next for more instruction. *Some may require that you start running the Jupyter Notebook
+### Data
 
-#### 2. Create conda env from environment.yml
+Download your relevant region from [GeoFrabrik, OpenStreetMap Data extracts - https://download.geofabrik.de/](https://download.geofabrik.de/)
+- Create the folder `./cached_geofiles`
+- Place the files in `./cached_geofiles`
 
-```
-conda env create --name strava_data_analysis --file=environment.yml
-```
+e.g UK/Lancashire
+
+The Overpass API can be slow to respond. In general, it's sensible to protect the Overpass API from too many requests.
 
 ## 🚀 Usage
 
-Start Conda
+Create an IPython kernel to allow the local packages to be usable via kernel in Jupyter
+
+Kernel will be available in both Jupyter IDE and VSCodium
 
 ```
-sh ./scripts/conda_init.sh
+uv run ipython kernel install --user --env VIRTUAL_ENV $(pwd)/.venv --name=strava-data-analysis
 ```
 
 Start Jupyter Notebooks
 
 ```
-jupyter notebook
+uv run --with jupyter jupyter lab
 ```
 
 Open `strava_data.ipynb` first and work through step until you downloaded `activities.geojson`
 
 ---
 
-Follow notebook instructions, from there
+Before running a notebook select the correct kernel `strava-data-analysis`
 
-`./pyrosm.ipynb` is WIP
+Follow notebook instructions, from: `./generate_graphml.ipynb`
 
 ## 📚 Documentation
 
 More docs within the notebooks.
 
 Key sections:
-- [OSM](./osm.ipynb)
-- [Strava](./strava_data.ipynb)
-- [Pyrosm](./pyrosm.ipynb)
+- [Load OpenStreetMap extracts and save to .graphml](./generate_graphml.ipynb)
+- [Load .graphml to visualize the network ](./load_graphml.ipynb)
+
+...
+
 
 ## 🤝 Contributing
 
@@ -106,7 +121,7 @@ Docs from:
 
 ## Author
 
-Alan Ionita @2025
+Alan Ionita @2026, @2025
 
 ## 📜 License
 This project is licensed under the GNU Affero General Public License v3.0 - see the LICENSE file for details.
